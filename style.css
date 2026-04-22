@@ -1,0 +1,129 @@
+/* Custom Font Assignments */
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+.font-handwriting {
+    font-family: 'Caveat', cursive;
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+@keyframes float-slow {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+@keyframes float-fast {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+.animate-float-fast { animation: float-fast 4s ease-in-out infinite; }
+
+/* Scroll Reveal Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Confetti & Fireworks Elements */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #f2d74e;
+    top: -10px;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.firework-particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100;
+    animation: explode 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes explode {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+/* Speech Bubble Styles */
+.speech-bubble {
+    position: relative;
+}
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 30px;
+    border-width: 15px 15px 0;
+    border-style: solid;
+    display: block;
+    width: 0;
+}
+
+.bubble-pink { background: #ffe4e6; color: #881337; }
+.bubble-pink::after { border-color: #ffe4e6 transparent transparent transparent; }
+
+.bubble-lilac { background: #f3e8ff; color: #4c1d95; }
+.bubble-lilac::after { border-color: #f3e8ff transparent transparent transparent; left: auto; right: 30px;}
+
+.bubble-mint { background: #dcfce7; color: #14532d; }
+.bubble-mint::after { border-color: #dcfce7 transparent transparent transparent; }
+
+.bubble-peach { background: #ffedd5; color: #7c2d12; }
+.bubble-peach::after { border-color: #ffedd5 transparent transparent transparent; left: auto; right: 40px;}
+
+.bubble-yellow { background: #fef08a; color: #713f12; }
+.bubble-yellow::after { border-color: #fef08a transparent transparent transparent; }
+
+.bubble-blue { background: #e0f2fe; color: #0c4a6e; }
+.bubble-blue::after { border-color: #e0f2fe transparent transparent transparent; left: auto; right: 20px;}
+
+.bubble-lavender { background: #ede9fe; color: #4c1d95; }
+.bubble-lavender::after { border-color: #ede9fe transparent transparent transparent; }
+
+.bubble-cyan { background: #cffafe; color: #164e63; }
+.bubble-cyan::after { border-color: #cffafe transparent transparent transparent; left: auto; right: 35px;}
+
+.bubble-gray { background: #f3f4f6; color: #1f2937; }
+.bubble-gray::after { border-color: #f3f4f6 transparent transparent transparent; }
+
+/* Image Mask for Hero */
+.blob-mask {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: morph 8s ease-in-out infinite;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+@keyframes morph {
+    0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+    34% { border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%; }
+    67% { border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%; }
+}
